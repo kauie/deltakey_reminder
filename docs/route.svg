@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 148" width="800" height="148">
+<rect width="800" height="148" rx="18" fill="#111d34"/>
+<g stroke="#637799" stroke-width="2" stroke-dasharray="4 6"><path d="M140 60H260M336 60H464M540 60H660"/></g>
+<g fill="none" stroke="#79ead0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="81" y="29" width="38" height="62" rx="7"/><path d="M96 84h8M90 61l7 7 14-17"/>
+<path d="M268 55l64-25-17 59-19-22-28-12 64-25-36 37-5 15"/>
+<rect x="465" y="35" width="70" height="45" rx="5"/><path d="M500 80v10m-17 0h34m-29-33 9 9 16-17"/>
+<circle cx="700" cy="60" r="29"/><path d="M700 42v19l13 7M672 34l9-7m47 7-9-7"/></g>
+<g fill="#f1f5ff" font-family="Verdana,sans-serif" font-size="16" text-anchor="middle"><text x="100" y="122">Copy link</text><text x="300" y="122">Tap SEND</text><text x="500" y="122">Verify on PC</text><text x="700" y="122">Get reminders</text></g></svg>

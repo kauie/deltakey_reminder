@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "UGPhone Cloud Timer",
+  "version": "2.0.1",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms","storage","activeTab","scripting"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {"service_worker":"worker.js"},
+  "action": {"default_popup":"popup.html"}
+}

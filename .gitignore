@@ -1,0 +1,11 @@
+.env*
+.dev.vars*
+.wrangler/
+.sendlink/
+node_modules/
+*.log
+*.zip
+*.pem
+*.key
+.DS_Store
+Thumbs.db
