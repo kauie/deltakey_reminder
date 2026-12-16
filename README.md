@@ -130,3 +130,7 @@ Cloudflare tracks one timer. A later deadline replaces the old one. Use a fresh 
 To stop reminders, remove the Cron trigger and disable the extension. To restore your old keyboard, copy `~/.termux/termux.properties.before-send` back to `~/.termux/termux.properties` and run `termux-reload-settings`.
 
 For offline checks, run `node test.mjs` with Node.js 24 or later and `bash sendlink.sh --test`. The tests use dummy data and simulated Discord replies.
+
+## Credits
+
+Created by [@kauie](https://github.com/kauie).
