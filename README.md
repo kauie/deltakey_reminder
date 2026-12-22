@@ -7,18 +7,18 @@
 <p align="center">
   <strong><a href="https://github.com/kauie/deltakey_reminder/releases/latest">Downloads</a></strong> ·
   <a href="#install">Install</a> ·
-  <a href="#chrome">Chrome</a> ·
+  <a href="#chrome-and-brave">Chrome and Brave</a> ·
   <a href="#cloudflare">Cloudflare</a> ·
   <a href="#daily-use">Daily use</a>
 </p>
 
 I use this on UGPhone so I can open the link on my PC and get a heads-up before the key expires. **This is not a bypass.** You still tap SEND, finish verification yourself and paste the key back on your phone.
 
-Once Chrome saves the timer to Cloudflare, you can shut down your PC. Discord shows a countdown and sends two warnings, one an hour before expiry and another 15 minutes before. The last message tells you when the timer ends. Your current session may keep running until you rejoin.
+Once the extension saves the timer to Cloudflare, you can shut down your PC. Discord shows a countdown and sends two warnings, one an hour before expiry and another 15 minutes before. The last message tells you when the timer ends. Your current session may keep running until you rejoin.
 
 ## Install
 
-Open the [latest release](https://github.com/kauie/deltakey_reminder/releases/latest) for all downloads and setup links. Extract `DeltaKey-Reminder.zip` somewhere you can leave it. Chrome loads the extension from that folder each time it starts.
+Open the [latest release](https://github.com/kauie/deltakey_reminder/releases/latest) for all downloads and setup links. Extract `DeltaKey-Reminder.zip` somewhere you can leave it. Your browser loads the extension from that folder each time it starts.
 
 ### 1. Make a private Discord channel
 
@@ -73,11 +73,21 @@ Each tap reads the clipboard once. Only links matching the example above go thro
 
 Termux keeps the webhook in `~/.sendlink/hook` and saves a hash of each sent link to skip duplicates. Prefer to paste and confirm each link? Run `sendlink` without arguments.
 
-## Chrome
+## Chrome and Brave
 
-1. On your PC, open `chrome://extensions/`. Disable any older **Renewal reminder** extension to avoid duplicate messages.
+1. On your PC, open `brave://extensions/` in Brave or `chrome://extensions/` in Chrome. Disable any older **Renewal reminder** extension to avoid duplicate messages.
 2. Enable **Developer mode**, click **Load unpacked** and choose the `Extension` folder containing `manifest.json`.
 3. Pin **UGPhone Cloud Timer**. Open it and click **Copy private API_TOKEN** when you reach the Cloudflare secrets step. The extension generates this token locally. You don't need a Cloudflare account API key.
+
+### Using the same timer in both browsers
+
+If you already use Chrome, keep your current Worker and Discord settings. Install the extension in Brave, then follow these steps.
+
+1. In Chrome, click **Copy private API_TOKEN**. In Brave, expand **Already set up in another browser?**, paste the token and click **Use existing token**.
+2. Save the same Worker URL in Brave and allow access. Only use your own Worker URL. Click **Send test message** to check Discord delivery.
+3. Follow [Daily use](#daily-use) in Brave the next time you verify. Each browser needs its own site permission. The popup shows registrations made in that browser. Both browsers update the same Cloudflare timer.
+
+You can also move from Brave to Chrome this way. Skip the Cloudflare setup below if your Worker is already running.
 
 ## Cloudflare
 
@@ -95,7 +105,7 @@ In the Worker's **Settings → Runtime variables and secrets**, click **Add vari
 | Name | What to paste |
 | --- | --- |
 | `DISCORD_WEBHOOK` | The same private Discord webhook URL used in Termux |
-| `API_TOKEN` | Click **Copy private API_TOKEN** in the Chrome extension, then paste here |
+| `API_TOKEN` | Click **Copy private API_TOKEN** in the extension, then paste here |
 | `DISCORD_USER_ID` | Optional. Enable Discord Developer Mode and use **Copy User ID** on your profile. Paste digits only to get mentioned on both advance warnings. |
 
 ### 3. Connect and test
@@ -112,7 +122,7 @@ In the Worker's **Settings → Runtime variables and secrets**, click **Add vari
 3. On the fresh **Successfully whitelisted!** page, open the extension, check the domain and click **Watch this site**. Allow access once for that site.
 4. Wait for **Saved on Cloudflare** and the Discord countdown. Copy the key yourself and paste it on your phone.
 
-On your next renewal, Chrome should recognize the same site automatically. It sends your Worker the estimated deadline and an authentication token. The key and page URL stay out of that request.
+On your next renewal, the extension should recognize the same site automatically. It sends your Worker the estimated deadline and an authentication token. The key and page URL stay out of that request.
 
 Cloudflare tracks one timer. A later deadline replaces the old one. Use a fresh success page each time because an old tab can show an outdated countdown.
 
@@ -124,7 +134,7 @@ Cloudflare tracks one timer. A later deadline replaces the old one. Use a fresh 
 | Clipboard unavailable | Check that you installed both the Termux:API app and the `termux-api` package. Keep Termux open on screen. |
 | No site selected | Click **Watch this site** on the success page. The detector expects the English success message and remaining time. |
 | Test delivered but no warnings | Check for a registered deadline, then check the Worker's Cron trigger history. The Worker retries failed messages after about two minutes. |
-| Extension reinstalled | Copy its new token into the Worker's `API_TOKEN` secret and reselect the site. |
+| Extension reinstalled | Import the token from your other browser, or copy the new token into the Worker's `API_TOKEN` secret and reselect the site. |
 | New cloud phone | Repeat the Android steps with your existing webhook. Keep your PC and Cloudflare setup. |
 
 To stop reminders, remove the Cron trigger and disable the extension. To restore your old keyboard, copy `~/.termux/termux.properties.before-send` back to `~/.termux/termux.properties` and run `termux-reload-settings`.

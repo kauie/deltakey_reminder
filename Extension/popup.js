@@ -1,9 +1,22 @@
 const el=id=>document.getElementById(id);
 const say=s=>el('result').textContent=s;
 const db=chrome.storage.local;
+el('importToken').onclick=async()=>{
+  const token=el('token').value.trim();
+  if(!/^[a-f0-9]{64}$/.test(token)){
+    el('token').focus();
+    return say('Copy the 64-character token from your other browser.');
+  }
+  const old=await db.get('token');
+  if(old.token && old.token!==token && !confirm('Replace the token stored in this browser?'))return;
+  await db.set({token});
+  el('token').value='';
+  el('transfer').open=false;
+  say('Token saved. Use the same Worker URL in both browsers.');
+};
 async function render(){
   const {due,pending,error,origin,url}=await db.get(null);
-  el('state').textContent=pending?'Registering · keep Chrome open':error?'Registration failed':!due?'Waiting for verification':due<=Date.now()?'Deadline passed':'Saved on Cloudflare';
+  el('state').textContent=pending?'Registering · keep this browser open':error?'Registration failed':!due?'Waiting for verification':due<=Date.now()?'Deadline passed':'Saved on Cloudflare';
   el('date').textContent=error||((pending||due)?'Estimated expiry · '+new Date(pending||due).toLocaleString():'');
   el('site').textContent=origin?'Watching '+origin:'No site selected';
   if(url)el('url').placeholder=url;

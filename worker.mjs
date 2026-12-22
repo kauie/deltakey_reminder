@@ -54,7 +54,7 @@ async function init(db) {
 export default {
   async fetch(request,env,ctx){
     const reply=(message,status=200)=>Response.json({message},{status});
-    if(request.method!=='POST') return reply('Reminder service. Use the Chrome extension.',405);
+    if(request.method!=='POST') return reply('Reminder service. Use the browser extension.',405);
     if(!env.DB || !/^[a-f0-9]{64}$/.test(env.API_TOKEN||'') ||
        !/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w.-]+$/.test(env.DISCORD_WEBHOOK||'')) return reply('Check DB and Worker secrets.',503);
     if(request.headers.get('Authorization')!=='Bearer '+env.API_TOKEN) return reply('Check API_TOKEN.',401);
